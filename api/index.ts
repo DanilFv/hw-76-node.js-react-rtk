@@ -1,5 +1,7 @@
-import express, {Request, Response} from 'express';
+import express from 'express';
 import cors from 'cors';
+import messagesRouter from './routes/messages';
+import fileDb from './fileDb';
 
 const app = express();
 const port = 8000;
@@ -7,12 +9,19 @@ const port = 8000;
 app.use(cors());
 app.use(express.json());
 
-app.listen(port, () => {
-    console.log(`Server started on port ${port}`);
-});
+app.use('/messages', messagesRouter);
 
-app.get('/', (req: Request, res: Response) => {
-    res.send('Hello World !');
-});
+const run = async () => {
+    await fileDb.init();
+
+    app.listen(port, () => {
+        console.log(`Server started on port ${port}`);
+    });
+};
+
+run().catch((err) => console.error(err));
+
+
+
 
 
