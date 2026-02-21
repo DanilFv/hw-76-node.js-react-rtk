@@ -9,7 +9,7 @@ let data: IMessage[] = [];
 const fileDb = {
     async init() {
         try {
-            const fileContents = await fs.readFile(file, 'utf8');// прочитали фаил
+            const fileContents = await fs.readFile(file, 'utf8');
             data = JSON.parse(fileContents);
         } catch (e) {
            data = [];
