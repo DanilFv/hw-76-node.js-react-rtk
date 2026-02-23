@@ -23,8 +23,16 @@ export const chatMessagesSlice = createSlice({
             state.fetchLoading = true;
         });
          builder.addCase(fetchMessages.fulfilled, (state, action) => {
-            state.fetchLoading = false;
-            state.items = action.payload;
+             state.fetchLoading = false;
+             const messages = action.payload;
+
+             if (messages.length === 0) return;
+
+             if (state.items.length === 0) {
+                 state.items = messages;
+             } else {
+                 state.items = [...state.items, ...messages];
+             }
         });
          builder.addCase(fetchMessages.rejected, (state) => {
             state.fetchLoading = false;

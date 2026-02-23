@@ -6,6 +6,10 @@ import {CssBaseline} from '@mui/material';
 import {ToastContainer} from 'react-toastify';
 import {Provider} from 'react-redux';
 import {store} from './app/store.ts';
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+
+dayjs.extend(relativeTime);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

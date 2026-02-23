@@ -4,7 +4,7 @@ import {NavLink} from 'react-router-dom';
 const AppToolBar = () => {
     return (
         <Box sx={{ flexGrow: 1, mb: 5 }}>
-            <AppBar position="static" sx={{ bgcolor: 'black' }}>
+            <AppBar position="static" color="primary">
                 <Toolbar>
                 <Typography
                     variant="h6"

@@ -3,10 +3,11 @@ import axiosAPI from '../../../axiosAPI.ts';
 import type {IMessage, IMessageMutation} from '../../../types';
 import {toast} from 'react-toastify';
 
-export const fetchMessages = createAsyncThunk<IMessage[], void>(
+export const fetchMessages = createAsyncThunk<IMessage[], string | undefined>(
     '/messages/fetchMessages',
-    async () => {
-        const response = await axiosAPI.get<IMessage[]>('/messages');
+    async (lastDate) => {
+        const url = lastDate ? `/messages?datetime=${lastDate}` : '/messages';
+        const response = await axiosAPI.get<IMessage[]>(url);
         return response.data || [];
     }
 );
